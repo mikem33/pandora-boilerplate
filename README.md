@@ -40,6 +40,7 @@ The development workflow is streamlined with Vite's instant HMR (Hot Module Repl
 - `npm run dev` — Start the development server with hot reload
 - `npm run build` — Build the project for production (output in `build/` folder)
 - `npm run preview` — Preview the production build locally
+- `npm run release <major|minor|patch>` — Cut a release (see [Releasing](#releasing))
 
 ### Custom Hostnames
 
@@ -54,6 +55,14 @@ npm run build
 ```
 
 This will create a `build` folder containing all necessary files ready for deployment.
+
+## Releasing
+
+Versions follow [Semantic Versioning](https://semver.org) and are tagged as `vX.Y.Z`.
+
+1. Log changes under `## [Unreleased]` in `CHANGELOG.md` as you work.
+2. Run `npm run release <major|minor|patch>`. It bumps `package.json`, turns `[Unreleased]` into the dated version section, commits `Release vX.Y.Z` and creates an annotated tag. Extra arguments are passed to `git commit`.
+3. Push with `git push --follow-tags`.
 
 ## Project Structure
 

@@ -8,53 +8,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- Flattened the Gulp-era `compile/` folders: the Stylus entry point is now `source/assets/css/style.styl` (partials stay in `css/styl/`) and the JavaScript entry point is `source/assets/javascript/main.js`
-
-### Fixed
-- `font-url` mixin now returns a root-relative path (`/assets/fonts/`), so `webfont` resolves fonts regardless of where the Stylus entry point lives
-
-### Removed
-- `source/assets/javascript/javascript.js` — leftover Gulp concatenation output, no longer referenced
-
-## [1.1.6] - 2026-06-19
-
-### Changed
-- **MAJOR: Migrated from Gulp to Vite** — Complete modernization of the build toolchain
+- **BREAKING: Migrated from Gulp to Vite** — Complete modernization of the build toolchain
   - Replaced Gulp with Vite 6.x for significantly faster builds and hot module replacement
   - Updated npm scripts: `dev`, `build`, and `preview` now use Vite instead of Gulp tasks
   - Created `vite.config.js` with proper root, publicDir, and build output configuration
-  - Removed all Gulp-related dependencies (gulp, gulp-watch, gulp-stylus, gulp-concat, gulp-uglify, gulp-notify)
-  - Removed `gulpfile.js` (no longer needed)
+  - `package.json` main field changed from `gulpfile.js` to `source/index.html`
+- **BREAKING: Flattened the Gulp-era `compile/` folders** — the Stylus entry point is now `source/assets/css/style.styl` (partials stay in `css/styl/`) and the JavaScript entry point is `source/assets/javascript/main.js`
+- Upgraded Stylus to 0.64.0 and set Vite to ^6.1.6
+- CSS reorganization: cleaned up unused styles and added responsive sizing for default `<p>` and `<h>` tags
+- Updated to modern CSS custom property syntax
 
 ### Added
-- **Custom hostname support** — Dev server now supports custom hostnames via `vite.config.js` configuration
-  - Useful for Docker development and cross-origin testing scenarios
-- **Node version pinning** — Added `.nvmrc` file pinning Node 22 for consistent development environments
-
-### Updated
-- Stylus upgraded to 0.64.0 (latest)
-- Vite configured to 6.1.6
-- `package.json` — Updated main field from `gulpfile.js` to `source/index.html`
-- CSS and JavaScript asset links updated to reference precompiled files correctly
+- Custom hostname support in the dev server via `vite.config.js` (useful for Docker and cross-origin testing)
+- `.nvmrc` pinning Node 22
+- `pnpm release` script to cut a version: bumps `package.json`, dates the changelog, commits and tags
 
 ### Removed
-- `gulpfile.js` — Replaced by Vite configuration
-- `pnpm-lock.yaml` from repository (added to `.gitignore` for cleaner repo)
-- Modern-normalize dependency — Returned to custom `_normalize.styl` for smaller footprint
-- CSS build and compiled styles from version control
-- Browser-specific hacks and old IE support code
-- `!important` flags from CSS (not needed with modern CSS approaches)
+- Gulp and its plugins (gulp, gulp-watch, gulp-stylus, gulp-concat, gulp-uglify, gulp-notify) and `gulpfile.js`
+- `source/assets/javascript/javascript.js` — leftover Gulp concatenation output, no longer referenced
+- `pnpm-lock.yaml` from the repository (now in `.gitignore`)
+- modern-normalize dependency, back to the custom `_normalize.styl`
+- Compiled CSS from version control
+- Browser-specific hacks, old IE support and `!important` flags
 
 ### Fixed
-- Vite dev server now accessible from custom Docker hostnames
-- pnpm lock file handling (approves builds on pnpm.yaml)
+- Vite dev server reachable from custom Docker hostnames
+- pnpm build approvals in `pnpm-workspace.yaml`
+- `font-url` mixin now returns a root-relative path (`/assets/fonts/`), so `webfont` resolves fonts regardless of where the Stylus entry point lives
 
-### Improved
-- **CSS Reorganization** — Cleaned up unused styles and added responsive sizing for default `<p>` and `<h>` tags
-- **Modern CSS** — Updated to modern CSS variable syntax
-- Faster development feedback with Vite's instant HMR instead of file watching
-- Significantly reduced build times and dev server startup
+## [1.1.6] - 2024-01-17
 
-## [1.1.5] and earlier
+Last Gulp-based release. See git history for details on this and earlier releases.
 
-See git history for details on earlier releases.
+[Unreleased]: https://github.com/mikem33/pandora-boilerplate/compare/v1.1.6...HEAD
+[1.1.6]: https://github.com/mikem33/pandora-boilerplate/releases/tag/v1.1.6

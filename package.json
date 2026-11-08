@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "release": "node scripts/release.mjs"
   },
   "author": "Miguel Morera",
   "license": "ISC",
