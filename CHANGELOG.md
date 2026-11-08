@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- Flattened the Gulp-era `compile/` folders: the Stylus entry point is now `source/assets/css/style.styl` (partials stay in `css/styl/`) and the JavaScript entry point is `source/assets/javascript/main.js`
+
+### Fixed
+- `font-url` mixin now returns a root-relative path (`/assets/fonts/`), so `webfont` resolves fonts regardless of where the Stylus entry point lives
+
+### Removed
+- `source/assets/javascript/javascript.js` — leftover Gulp concatenation output, no longer referenced
+
 ## [1.1.6] - 2026-06-19
 
 ### Changed

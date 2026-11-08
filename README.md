@@ -61,8 +61,11 @@ This will create a `build` folder containing all necessary files ready for deplo
 pandora-boilerplate/
 ├── source/              # Development files
 │   ├── assets/
-│   │   ├── css/        # Stylus files and compiled CSS
-│   │   └── javascript/ # JavaScript files
+│   │   ├── css/
+│   │   │   ├── style.styl  # Stylus entry point
+│   │   │   └── styl/       # Stylus partials
+│   │   └── javascript/
+│   │       └── main.js     # JavaScript entry point
 │   └── index.html      # Main HTML entry point
 ├── build/              # Production build output (generated)
 ├── vite.config.js      # Vite configuration
