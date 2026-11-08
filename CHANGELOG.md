@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-08
+
 ### Changed
 - **BREAKING: Migrated from Gulp to Vite** — Complete modernization of the build toolchain
   - Replaced Gulp with Vite 6.x for significantly faster builds and hot module replacement
@@ -40,5 +42,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Last Gulp-based release. See git history for details on this and earlier releases.
 
-[Unreleased]: https://github.com/mikem33/pandora-boilerplate/compare/v1.1.6...HEAD
+[Unreleased]: https://github.com/mikem33/pandora-boilerplate/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/mikem33/pandora-boilerplate/compare/v1.1.6...v2.0.0
 [1.1.6]: https://github.com/mikem33/pandora-boilerplate/releases/tag/v1.1.6
