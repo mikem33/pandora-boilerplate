@@ -9,6 +9,24 @@ This boilerplate provides a clean separation between your **development files** 
 - **Node.js 22+** (see `.nvmrc` for the pinned version)
 - **npm** or **pnpm** (pnpm recommended for faster installs)
 
+## Starting a New Project
+
+Use the boilerplate as scaffolding only, without its history or its changelog:
+
+1. Shallow-clone it from GitHub into the new project's folder and drop its history:
+   ```bash
+   git clone --depth 1 https://github.com/mikem33/pandora-boilerplate.git my-project
+   cd my-project && rm -rf .git
+   ```
+2. Replace `CHANGELOG.md` with the project's own: keep the header and an empty `## [Unreleased]` section. This changelog belongs to the boilerplate.
+3. In `package.json`, set the project's `name`, `description` and `repository`, and `"version": "0.1.0"`.
+4. Start the new history and name the boilerplate version it comes from:
+   ```bash
+   git init -b main
+   git add -A && git commit -m "Start from pandora-boilerplate vX.Y.Z (<short hash>)"
+   ```
+5. When the first version is ready, log it as `## [0.1.0]` in the changelog with the link references `[Unreleased]: <repo>/compare/v0.1.0...HEAD` and `[0.1.0]: <repo>/releases/tag/v0.1.0`, then tag it with `git tag -a v0.1.0 -m "Release v0.1.0"`. From then on, `npm run release` handles versions.
+
 ## Getting Started
 
 1. Install dependencies:
@@ -64,6 +82,8 @@ Versions follow [Semantic Versioning](https://semver.org) and are tagged as `vX.
 1. Log changes under `## [Unreleased]` in `CHANGELOG.md` as you work.
 2. Run `npm run release <major|minor|patch>`. It bumps `package.json`, turns `[Unreleased]` into the dated version section, commits `Release vX.Y.Z` and creates an annotated tag. Extra arguments are passed to `git commit`.
 3. Push with `git push --follow-tags`.
+
+Tags live on the source branch. In a project deployed with `npm run prod`, publish a GitHub Release for a version only once it is in production.
 
 ## Deploying
 
