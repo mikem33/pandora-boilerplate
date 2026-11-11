@@ -41,6 +41,7 @@ The development workflow is streamlined with Vite's instant HMR (Hot Module Repl
 - `npm run build` — Build the project for production (output in `build/` folder)
 - `npm run preview` — Preview the production build locally
 - `npm run release <major|minor|patch>` — Cut a release (see [Releasing](#releasing))
+- `npm run prod` — Build and publish to the `prod` branch (see [Deploying](#deploying))
 
 ### Custom Hostnames
 
@@ -63,6 +64,19 @@ Versions follow [Semantic Versioning](https://semver.org) and are tagged as `vX.
 1. Log changes under `## [Unreleased]` in `CHANGELOG.md` as you work.
 2. Run `npm run release <major|minor|patch>`. It bumps `package.json`, turns `[Unreleased]` into the dated version section, commits `Release vX.Y.Z` and creates an annotated tag. Extra arguments are passed to `git commit`.
 3. Push with `git push --follow-tags`.
+
+## Deploying
+
+The production build is published to an orphan `prod` branch, so a server can deploy it with a plain `git pull` and no build step.
+
+Run `npm run prod`. It:
+
+1. Refuses to run if the working tree has uncommitted changes, so only committed code is published.
+2. Sets up `build/` as a git worktree of `prod` (creating the orphan branch on first use). If `build/` already exists as a plain folder, delete it first.
+3. Runs `npm run build`.
+4. Commits the build as `Build <version>` (from `git describe --tags`, e.g. `Build v2.0.0-3-gabc1234`) and pushes `prod` to `origin`. If nothing changed, it stops without committing.
+
+It never pushes your source branch or tags; it only warns when your current branch isn't pushed yet.
 
 ## Project Structure
 

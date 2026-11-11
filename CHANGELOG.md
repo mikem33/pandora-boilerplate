@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `prod` script to publish the production build to an orphan `prod` branch through a `build/` worktree
+
 ## [2.0.0] - 2026-11-08
 
 ### Changed
