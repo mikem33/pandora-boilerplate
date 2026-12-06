@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Web app manifest icons, broken in dev and in the build since the March 2025 favicon set: their `src` now point at `/favicons/…` (the public dir root), and so do the favicon and manifest `<link>` tags, which no longer trigger Vite warnings or duplicate the files in `build/assets/`
+- Title closing lines in `_main.styl` and `_fonts.styl`, which didn't match the other Stylus files
 
 ## [2.0.0] - 2026-11-08
 
