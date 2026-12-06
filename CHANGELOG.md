@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `prod` script to publish the production build to an orphan `prod` branch through a `build/` worktree
 
+### Fixed
+- Web app manifest icons, broken in dev and in the build since the March 2025 favicon set: their `src` now point at `/favicons/…` (the public dir root), and so do the favicon and manifest `<link>` tags, which no longer trigger Vite warnings or duplicate the files in `build/assets/`
+
 ## [2.0.0] - 2026-11-08
 
 ### Changed
